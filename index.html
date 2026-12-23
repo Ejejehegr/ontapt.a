@@ -1,1 +1,1372 @@
 
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Ôn Tập Cuối Kì 1 Tiếng Anh (2026–2027)</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --primary: #4338ca;
+      --primary-hover: #3730a3;
+      --primary-soft: #eef2ff;
+      --primary-border: #c7d2fe;
+      --success: #047857;
+      --success-bg: #ecfdf5;
+      --success-border: #6ee7b7;
+      --danger: #be123c;
+      --danger-bg: #fff1f2;
+      --danger-border: #fda4af;
+      --warning: #b45309;
+      --warning-bg: #fffbeb;
+      --warning-border: #fcd34d;
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.5;
+      font-size: 16px;
+    }
+
+    /* Sticky Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 14px;
+    }
+
+    .header-inner {
+      padding: 12px 0 10px;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .title-group h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.01em;
+    }
+
+    .title-group p {
+      margin: 2px 0 0;
+      font-size: 0.78rem;
+      color: var(--text-light);
+    }
+
+    .btn-reset {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    .btn-reset:active {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
+
+    /* Stats Bar */
+    .stats-grid {
+      margin-top: 10px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .stat-box {
+      border-radius: var(--radius-sm);
+      padding: 6px 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .stat-box.done {
+      background: var(--surface-soft);
+      border-color: var(--border);
+    }
+
+    .stat-box.correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success);
+    }
+
+    .stat-box.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
+
+    .stat-box.percent {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      color: var(--primary);
+    }
+
+    .stat-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      opacity: 0.85;
+    }
+
+    .stat-value {
+      font-size: 0.9rem;
+      font-weight: 800;
+      margin-top: 1px;
+    }
+
+    /* Progress Bar */
+    .progress-track {
+      margin-top: 8px;
+      width: 100%;
+      height: 6px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Tabs */
+    .tabs-row {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Main Layout */
+    main {
+      padding: 16px 0 48px;
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .filter-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      color: var(--primary);
+    }
+
+    /* Cards & Sections */
+    .section-intro {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .section-intro h2 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .section-intro p {
+      margin: 4px 0 0;
+      font-size: 0.85rem;
+      color: var(--text-light);
+    }
+
+    .quiz-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 15px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+    }
+
+    .q-card.is-correct {
+      border-color: var(--success-border);
+      background: #f6fef9;
+    }
+
+    .q-card.is-wrong {
+      border-color: var(--danger-border);
+      background: #fff9fa;
+    }
+
+    .q-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .q-text {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    .q-num {
+      display: inline-block;
+      min-width: 28px;
+      text-align: center;
+      padding: 2px 6px;
+      margin-right: 6px;
+      border-radius: 7px;
+      background: #e2e8f0;
+      color: #1e293b;
+      font-size: 0.78rem;
+      font-weight: 700;
+      vertical-align: middle;
+    }
+
+    .q-badge {
+      flex-shrink: 0;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .q-badge.correct {
+      background: #d1fae5;
+      color: var(--success);
+    }
+
+    .q-badge.wrong {
+      background: #ffe4e6;
+      color: var(--danger);
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 600px) {
+      .options-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .title-group h1 {
+        font-size: 1.3rem;
+      }
+      .stat-box {
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 8px 12px;
+      }
+      .stat-label {
+        font-size: 0.8rem;
+      }
+      .stat-value {
+        font-size: 0.95rem;
+        margin-top: 0;
+      }
+    }
+
+    .opt-btn {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 0.92rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      line-height: 1.4;
+    }
+
+    .opt-btn:active:not(:disabled) {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+    }
+
+    .opt-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-btn.correct-choice {
+      background: #d1fae5;
+      border-color: #10b981;
+      color: #064e3b;
+      font-weight: 700;
+    }
+
+    .opt-btn.wrong-choice {
+      background: #ffe4e6;
+      border-color: #f43f5e;
+      color: #881337;
+      font-weight: 700;
+    }
+
+    .opt-btn.muted-choice {
+      background: #f8fafc;
+      border-color: #e2e8f0;
+      color: #94a3b8;
+    }
+
+    .opt-letter {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .opt-btn.correct-choice .opt-letter {
+      background: #059669;
+      border-color: #059669;
+      color: #ffffff;
+    }
+
+    .opt-btn.wrong-choice .opt-letter {
+      background: #e11d48;
+      border-color: #e11d48;
+      color: #ffffff;
+    }
+
+    .exp-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+      line-height: 1.45;
+      border: 1px solid var(--border);
+    }
+
+    .exp-box.correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: #065f46;
+    }
+
+    .exp-box.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: #9f1239;
+    }
+
+    .exp-box.info {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      color: #312e81;
+    }
+
+    .exp-box.warn {
+      background: var(--warning-bg);
+      border-color: var(--warning-border);
+      color: var(--warning);
+    }
+
+    /* Reading Passages */
+    .passage-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    .passage-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .passage-header h2 {
+      margin: 0;
+      font-size: 1.05rem;
+      color: var(--primary);
+    }
+
+    .tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .passage-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      font-size: 0.93rem;
+      color: #334155;
+      line-height: 1.6;
+      margin-bottom: 14px;
+    }
+
+    .passage-box p {
+      margin: 0 0 10px;
+    }
+
+    .passage-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .blank-pill {
+      display: inline-block;
+      padding: 0 6px;
+      border-radius: 5px;
+      background: #e0e7ff;
+      color: #3730a3;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    /* Writing Section */
+    .writing-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .w-prompt {
+      margin: 0 0 4px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .w-hint {
+      margin: 0 0 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    input[type="text"], textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 16px; /* Prevents iOS Safari auto-zoom */
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text);
+      outline: none;
+    }
+
+    input[type="text"]:focus, textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(67, 56, 202, 0.14);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .btn-primary {
+      appearance: none;
+      border: none;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+
+    .btn-secondary {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+
+    .job-ad-box {
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      margin-bottom: 12px;
+      font-size: 0.9rem;
+    }
+
+    .job-ad-box h3 {
+      margin: 0 0 8px;
+      font-size: 0.98rem;
+      color: var(--primary);
+    }
+
+    .job-ad-box ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .job-ad-box li {
+      margin-bottom: 4px;
+    }
+
+    .sample-letter {
+      background: #ffffff;
+      border: 1px solid var(--success-border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      white-space: pre-line;
+      font-size: 0.9rem;
+      color: var(--text);
+      margin-top: 8px;
+    }
+
+    .empty-state {
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 24px 16px;
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--text-light);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      border-radius: var(--radius-md);
+      padding: 20px;
+      max-width: 360px;
+      width: 100%;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.25);
+    }
+
+    .modal-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+    }
+
+    .modal-card p {
+      margin: 0 0 16px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .btn-danger {
+      appearance: none;
+      border: none;
+      background: #e11d48;
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="container header-inner">
+      <div class="header-top">
+        <div class="title-group">
+          <h1>Ôn Tập Cuối Kì 1 Tiếng Anh (2026–2027)</h1>
+          <p>Chọn đáp án hiện ngay Đúng / Sai &amp; giải thích chi tiết</p>
+        </div>
+        <button type="button" id="resetAllBtn" class="btn-reset">↻ Làm lại từ đầu</button>
+      </div>
+
+      <!-- Compact Stats Bar -->
+      <div class="stats-grid">
+        <div class="stat-box done">
+          <span class="stat-label">Đã làm</span>
+          <span id="statDone" class="stat-value">0 / 97</span>
+        </div>
+        <div class="stat-box correct">
+          <span class="stat-label">Đúng</span>
+          <span id="statCorrect" class="stat-value">0</span>
+        </div>
+        <div class="stat-box wrong">
+          <span class="stat-label">Sai</span>
+          <span id="statWrong" class="stat-value">0</span>
+        </div>
+        <div class="stat-box percent">
+          <span class="stat-label">Điểm %</span>
+          <span id="statPercent" class="stat-value">0%</span>
+        </div>
+      </div>
+
+      <div class="progress-track">
+        <div id="progressBar" class="progress-fill"></div>
+      </div>
+
+      <!-- Section Tabs -->
+      <nav class="tabs-row" aria-label="Chuyển phần ôn tập">
+        <button type="button" data-tab="grammar" class="tab-btn active">II. Lexical &amp; Grammar (89)</button>
+        <button type="button" data-tab="reading" class="tab-btn">III. Reading (8)</button>
+        <button type="button" data-tab="writing" class="tab-btn">IV. Writing (12 + Thư)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Filter Bar -->
+    <div id="filterBar" class="filter-bar">
+      <div class="filter-title">Lọc câu hỏi:</div>
+      <div class="filter-pills">
+        <button type="button" data-filter="all" class="filter-btn active">Tất cả</button>
+        <button type="button" data-filter="unanswered" class="filter-btn">Chưa làm</button>
+        <button type="button" data-filter="wrong" class="filter-btn">Làm sai</button>
+      </div>
+    </div>
+
+    <!-- TAB 1: GRAMMAR -->
+    <section id="tab-grammar">
+      <div class="section-intro">
+        <h2>Phần II. Lexical and Grammar</h2>
+        <p>89 câu trắc nghiệm (từ câu 1–65 và 67–90 theo đề gốc). Nhấn vào đáp án để xem kết quả và giải thích ngay.</p>
+      </div>
+      <div id="grammarContainer" class="quiz-list"></div>
+    </section>
+
+    <!-- TAB 2: READING -->
+    <section id="tab-reading" class="hidden">
+      <div class="passage-card">
+        <div class="passage-header">
+          <h2>Phần III.1 – Notice (Câu 32–34)</h2>
+          <span class="tag">Đọc điền từ</span>
+        </div>
+        <div class="passage-box">
+          <p style="text-align:center;font-weight:800;color:#0f172a;">NOTICE<br>Farewell meeting of retired teacher</p>
+          <p>
+            All the students of our school are hereby informed that Mr. Sanjay Sinha, one of the best
+            <span class="blank-pill">(32)</span>
+            in our school is going to retire from his service life on 6th August 2020. It is a very sad day for all of us that he will not come to school and teach mathematics. The student’s cultural committee has decided
+            <span class="blank-pill">(33)</span>
+            a farewell meeting to make him honor on 6th August 2020 at 4:00 PM in our school assembly Hall. So all the students are asked to participate
+            <span class="blank-pill">(34)</span>
+            this program to make him honored for what he has done for all of us. We have also arranged a small cultural program in his honor on that day so the students are also requested to propose the names who are willing to take part in this cultural program in his honor. If you need more details, please contact the undersigned.
+          </p>
+          <p style="text-align:right;font-style:italic;font-size:0.85rem;">Monali Ray – Secretary, Cultural Committee, Nabanita Girls’ High School</p>
+        </div>
+        <div id="readingNoticeContainer" class="quiz-list"></div>
+      </div>
+
+      <div class="passage-card">
+        <div class="passage-header">
+          <h2>Phần III.2 – Reading Comprehension (Câu 35–39)</h2>
+          <span class="tag">Đọc hiểu</span>
+        </div>
+        <div class="passage-box">
+          <p>
+            Firstly, the most common reason for not volunteering is lack of free time (about half of Americans cite this as the main reason), and is that the volunteer schedules and commitments are too inflexible. Therefore, a possible solution is to make volunteering more accessible and automatic. If working parents are volunteering, it is most likely at their kids’ schools, which is a location <strong><u>they</u></strong> are already familiar with. Employers could encourage volunteerism on-site or in a <strong><u>proximate</u></strong> location. Organisations could be more flexible in the way they use volunteer work, including work that could be done at home, or during evening or weekend hours.
+          </p>
+          <p>
+            Secondly, another very common reason is that people don’t have information about where to volunteer, or if they do, the jobs are not meaningful or purposeful. While motivation to volunteer can vary by age, with younger volunteers more motivated by future preparation (such as increasing skills, knowledge, and advancing careers) and older volunteers more likely to cite social values as a reason for volunteering, most people are motivated to volunteer by personal gratification and having a meaningful experience. A solution would be for organisations who use volunteers to make sure they are matching the skills and experience of their volunteers to the roles they have available. Making copies and coffee are certainly not meaningful to most. Some organisations have a short interview process where they discuss the background of the potential volunteer to closely match it to the needs they have.
+          </p>
+        </div>
+        <div id="readingCompContainer" class="quiz-list"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: WRITING -->
+    <section id="tab-writing" class="hidden">
+      <div class="passage-card">
+        <div class="passage-header">
+          <h2>Phần IV. Part 1 – Sentence Transformation</h2>
+          <span class="tag">12 câu</span>
+        </div>
+        <p style="margin:0 0 12px;font-size:0.86rem;color:#64748b;">
+          Nhập câu viết lại rồi bấm <strong>Kiểm tra</strong> hoặc <strong>Xem đáp án &amp; giải thích</strong>.
+        </p>
+        <div id="writingContainer"></div>
+      </div>
+
+      <div class="passage-card">
+        <div class="passage-header">
+          <h2>Phần IV. Part 2 – Application Letter for Volunteer Work</h2>
+          <span class="tag">Viết thư</span>
+        </div>
+        <div class="job-ad-box">
+          <h3>VOLUNTEERS NEEDED</h3>
+          <ul>
+            <li><strong>Organization:</strong> Local animal care center</li>
+            <li><strong>Main duties:</strong> Taking care of abandoned animals</li>
+            <li><strong>Requirements:</strong> Enthusiastic and caring volunteers</li>
+            <li><strong>Experience:</strong> At least 2 years of working as a pet caretaker</li>
+            <li><strong>Availability:</strong> Every Saturday and Sunday</li>
+            <li><strong>Interview time:</strong> Weekday afternoons after 4 p.m. or weekends</li>
+            <li><strong>Start:</strong> Next month</li>
+          </ul>
+        </div>
+        <label for="letterInput" style="display:block;font-size:0.88rem;font-weight:700;margin-bottom:6px;">
+          Khung soạn thảo lá thư của bạn:
+        </label>
+        <textarea id="letterInput" rows="9" placeholder="Local animal care center&#10;Charitable Organisation&#10;100 Ha Thanh Street, Ha Noi&#10;&#10;Dear Sir or Madam,&#10;I am writing to apply for a volunteer position..."></textarea>
+        <div class="btn-row">
+          <button type="button" id="toggleSampleLetterBtn" class="btn-primary">Xem bài mẫu &amp; lưu ý</button>
+          <button type="button" id="clearLetterBtn" class="btn-secondary">Xóa nội dung</button>
+        </div>
+
+        <div id="sampleLetterBox" class="exp-box correct hidden" style="margin-top:12px;">
+          <strong>Bài mẫu tham khảo:</strong>
+          <div class="sample-letter">Local animal care center
+Charitable Organisation
+100 Ha Thanh Street, Ha Noi
+
+Dear Sir or Madam,
+
+I am writing to apply for a volunteer position at Local animal care center. I saw the job advert on Local Newspaper.
+I am interested in the volunteer work and projects to take care of abandoned animals in our community. I am enthusiastic, caring and hard-working. I also have 2 years of experience working as a pet caretaker that I believe are important for this position. Currently, I am available every Saturday and Sunday, and I will be able to help at the center if I am chosen.
+I am available for an interview on weekday afternoons after 4 p.m. or at weekends.
+If my application is successful, I can start next month.
+I look forward to hearing from you.
+
+Yours faithfully,
+[Tên của bạn]</div>
+          <div style="margin-top:10px;font-size:0.84rem;color:#0f172a;">
+            <strong>Ghi nhớ bố cục thư ứng tuyển tình nguyện:</strong>
+            <ul style="margin:6px 0 0;padding-left:18px;">
+              <li><strong>Mở đầu:</strong> Nêu mục đích viết thư ứng tuyển.</li>
+              <li><strong>Lý do viết thư:</strong> Nêu nguồn biết đến cơ hội tình nguyện.</li>
+              <li><strong>Nội dung chính:</strong> Trình bày sự quan tâm, mong muốn, kinh nghiệm và thời gian có thể tham gia.</li>
+              <li><strong>Thông tin bổ sung:</strong> Nêu thời gian có thể tham gia phỏng vấn và thời điểm bắt đầu.</li>
+              <li><strong>Kết thúc:</strong> Mong nhận được hồi âm (<em>I look forward to hearing from you.</em>).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Custom Reset Modal -->
+  <div id="resetModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h3>Làm lại từ đầu?</h3>
+      <p>Toàn bộ đáp án trắc nghiệm và nội dung viết của bạn sẽ được xóa để luyện lại từ đầu.</p>
+      <div class="modal-actions">
+        <button type="button" id="cancelResetBtn" class="btn-secondary">Hủy</button>
+        <button type="button" id="confirmResetBtn" class="btn-danger">Xác nhận</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // DATA: SECTION II - LEXICAL AND GRAMMAR (89 câu: 1-65, 67-90)
+    // ==========================================
+    var grammarQuestions = [
+      { id: 1, q: "She does two jobs at the same time as she is the main _________ of the family.", options: { A: "breadwinner", B: "homemaker", C: "housewife", D: "bread maker" }, ans: "A", exp: "breadwinner = trụ cột gia đình (người kiếm tiền chính)." },
+      { id: 2, q: "It’s not easy for some tenth-graders to get into high school _________.", options: { A: "works", B: "routines", C: "times", D: "responsibilities" }, ans: "D", exp: "responsibilities = trách nhiệm; high school responsibilities = các trách nhiệm ở trường cấp 3." },
+      { id: 3, q: "Jim’s main _________ in his home is to keep the house clean.", options: { A: "right", B: "honour", C: "part", D: "responsibility" }, ans: "D", exp: "responsibility = trách nhiệm chính trong gia đình." },
+      { id: 4, q: "Doing housework brings great ____ to children as it helps them develop necessary life skills.", options: { A: "benefits", B: "hard work", C: "results", D: "practices" }, ans: "A", exp: "bring benefits to sb = mang lại lợi ích cho ai." },
+      { id: 5, q: "Family _________ are important because they teach children what is right or wrong in life.", options: { A: "bonds", B: "values", C: "holidays", D: "connections" }, ans: "B", exp: "family values = các giá trị gia đình (dạy điều đúng sai)." },
+      { id: 6, q: "The club hopes to raise public ________ of the environmental issues.", options: { A: "energy", B: "importance", C: "improvement", D: "awareness" }, ans: "D", exp: "raise public awareness of = nâng cao nhận thức cộng đồng về..." },
+      { id: 7, q: "Simple actions like putting rubbish in the bin can help to ________ the environment.", options: { A: "protect", B: "improve", C: "connect", D: "develop" }, ans: "A", exp: "protect the environment = bảo vệ môi trường." },
+      { id: 8, q: "Many famous artists decided to ________ at the charity concert.", options: { A: "sang", B: "dance", C: "perform", D: "play" }, ans: "C", exp: "decide to + V nguyên mẫu; perform = biểu diễn." },
+      { id: 9, q: "We need more_______ for our community development projects. Are you interested?", options: { A: "volunteers", B: "supports", C: "government", D: "leaders" }, ans: "A", exp: "volunteers = tình nguyện viên (số nhiều sau more)." },
+      { id: 10, q: "To build a better ________, everyone needs to join hands.", options: { A: "environment", B: "community", C: "development", D: "society" }, ans: "B", exp: "build a better community = xây dựng một cộng đồng tốt đẹp hơn." },
+      { id: 11, q: "Doing volunteer work is also an opportunity for career________.", options: { A: "achievement", B: "experience", C: "development", D: "improvement" }, ans: "C", exp: "career development = sự phát triển nghề nghiệp." },
+      { id: 12, q: "We should be careful when using electrical ________.", options: { A: "equip", B: "equipped", C: "unequipped", D: "equipment" }, ans: "D", exp: "Sau tính từ electrical cần danh từ: equipment (thiết bị)." },
+      { id: 13, q: "You should install this _____ on your smartphone. It helps to make your photos more beautiful.", options: { A: "hardware", B: "software", C: "information", D: "equipment" }, ans: "B", exp: "install software = cài đặt phần mềm trên điện thoại." },
+      { id: 14, q: "You can store thousands of songs on this ________________.", options: { A: "hardware", B: "equipment", C: "device", D: "application" }, ans: "C", exp: "device = thiết bị (lưu trữ hàng nghìn bài hát)." },
+      { id: 15, q: "I think this is a __________ problem because the computer screen is broken.", options: { A: "hardware", B: "software", C: "information", D: "equipment" }, ans: "A", exp: "hardware = phần cứng (màn hình máy tính bị vỡ)." },
+      { id: 16, q: "The uses of ________ intelligence are very diverse.", options: { A: "natural", B: "artificial", C: "human", D: "emotional" }, ans: "B", exp: "artificial intelligence (AI) = trí tuệ nhân tạo." },
+      { id: 17, q: "Every month, many ____visit home for the aged and help elderly people with their daily activities.", options: { A: "volunteer", B: "voluntary", C: "voluntarily", D: "volunteers" }, ans: "D", exp: "Sau many cần danh từ số nhiều: volunteers = tình nguyện viên." },
+      { id: 18, q: "Students can ______ different activities such as cleaning school yard, planting trees on Sunday Green.", options: { A: "take off", B: "take part in", C: "take over", D: "turn on" }, ans: "B", exp: "take part in = tham gia vào." },
+      { id: 19, q: "He ________ to Ha Long Bay last Summer.", options: { A: "goes", B: "has gone", C: "was going", D: "went" }, ans: "D", exp: "Dấu hiệu 'last Summer' → quá khứ đơn (went)." },
+      { id: 20, q: "While I ________ the room, she called me yesterday.", options: { A: "was cleaning", B: "cleaned", C: "will clean", D: "clean" }, ans: "A", exp: "Hành động đang diễn ra trong quá khứ (While + quá khứ tiếp diễn) thì hành động khác xen vào." },
+      { id: 21, q: "She ________ in this company since 2020.", options: { A: "works", B: "worked", C: "has worked", D: "is working" }, ans: "C", exp: "Dấu hiệu 'since 2020' → hiện tại hoàn thành (has worked)." },
+      { id: 22, q: "We ----------- each other for ten years.", options: { A: "know", B: "knew", C: "have known", D: "are knowing" }, ans: "C", exp: "Dấu hiệu 'for ten years' → hiện tại hoàn thành (have known)." },
+      { id: 23, q: "My parents allow me ________ out with my friends at weekends.", options: { A: "go", B: "going", C: "to go", D: "went" }, ans: "C", exp: "Cấu trúc allow + O + to V." },
+      { id: 24, q: "They invited us ________ their wedding party last Sunday.", options: { A: "to attend", B: "attending", C: "attend", D: "attended" }, ans: "A", exp: "Cấu trúc invite + O + to V." },
+      { id: 25, q: "She decided ________ a birthday party for her mother.", options: { A: "organize", B: "to organize", C: "organizing", D: "organized" }, ans: "B", exp: "Cấu trúc decide + to V." },
+      { id: 26, q: "She plans ______ English abroad next summer.", options: { A: "study", B: "studying", C: "to study", D: "studied" }, ans: "C", exp: "Cấu trúc plan + to V." },
+      { id: 27, q: "You should avoid ________ too much fast food.", options: { A: "eating", B: "to eat", C: "eat", D: "ate" }, ans: "A", exp: "Cấu trúc avoid + V-ing." },
+      { id: 28, q: "My students enjoy ________ English songs in their free time.", options: { A: "sing", B: "to sing", C: "sang", D: "singing" }, ans: "D", exp: "Cấu trúc enjoy + V-ing." },
+      { id: 29, q: "You should not be ________ when crossing the street.", options: { A: "carefully", B: "careless", C: "care", D: "carefulness" }, ans: "B", exp: "Sau be cần tính từ; 'không nên bất cẩn' → careless." },
+      { id: 30, q: "She is ________ about her future career.", options: { A: "hopeful", B: "hopeless", C: "hopelessly", D: "hope" }, ans: "A", exp: "Sau be cần tính từ; hopeful = đầy hy vọng." },
+      { id: 31, q: "The English lesson is very ________", options: { A: "interesting", B: "interested", C: "interest", D: "interestingly" }, ans: "A", exp: "Tính từ đuôi -ing chỉ tính chất của sự vật/bài học." },
+      { id: 32, q: "The students are very ________ in learning English.", options: { A: "interesting", B: "interested", C: "to interest", D: "interest" }, ans: "B", exp: "be interested in + V-ing/N = quan tâm/hứng thú (đuôi -ed chỉ cảm xúc người)." },
+      { id: 33, q: "English ________ around the world by millions of people.", options: { A: "speaks", B: "is spoken", C: "was spoken", D: "will speak" }, ans: "B", exp: "Bị động thì hiện tại đơn: is + V3/ed (is spoken)." },
+      { id: 34, q: "The new school ________ next year.", options: { A: "builds", B: "is built", C: "will be built", D: "built" }, ans: "C", exp: "Dấu hiệu 'next year' + bị động tương lai đơn: will be + V3/ed." },
+      { id: 35, q: "It was raining heavily, ________ we stayed at home.", options: { A: "yet", B: "but", C: "because", D: "so" }, ans: "D", exp: "Trời mưa to, VÌ VẬY (so) chúng tôi ở nhà." },
+      { id: 36, q: "I like English, ________ my brother likes Math.", options: { A: "but", B: "as", C: "because", D: "so" }, ans: "A", exp: "Diễn tả sự đối lập giữa hai vế → but (nhưng)." },
+      { id: 37, q: "Last week, we visited a musical event. ________ event was interesting.", options: { A: "a", B: "an", C: "the", D: "Ø (no article)" }, ans: "C", exp: "Danh từ 'event' đã được nhắc đến ở câu trước → dùng mạo từ 'the'." },
+      { id: 38, q: "Last summer, we participated in a campaign. During ________ campaign, we taught local children to read and write.", options: { A: "the", B: "an", C: "a", D: "Ø (no article)" }, ans: "A", exp: "Danh từ 'campaign' đã được xác định ở câu trước → dùng 'the'." },
+      { id: 39, q: "In my family, everyone shares the household ______ to make our home clean and comfortable.", options: { A: "chores", B: "homework", C: "lessons", D: "subjects" }, ans: "A", exp: "household chores = việc nhà." },
+      { id: 40, q: "My mother is responsible ______ preparing meals for the whole family.", options: { A: "at", B: "for", C: "with", D: "on" }, ans: "B", exp: "Cụm be responsible for = chịu trách nhiệm về." },
+      { id: 41, q: "Doing housework helps children develop a sense of ______.", options: { A: "responsible", B: "responsibly", C: "responsibility", D: "irresponsible" }, ans: "C", exp: "a sense of responsibility = tinh thần trách nhiệm (cần danh từ sau of)." },
+      { id: 42, q: "My brother usually ______ the washing-up after dinner.", options: { A: "takes", B: "makes", C: "does", D: "gets" }, ans: "C", exp: "Collocation: do the washing-up = rửa chén bát." },
+      { id: 43, q: "Parents should teach their children to be ______ and help with household tasks.", options: { A: "dependent", B: "independent", C: "independence", D: "depend" }, ans: "B", exp: "Sau be cần tính từ; independent = tự lập." },
+      { id: 44, q: "We should use more renewable energy to protect the ______.", options: { A: "environment", B: "environmental", C: "environmentally", D: "environmentalist" }, ans: "A", exp: "protect the environment = bảo vệ môi trường (cần danh từ)." },
+      { id: 45, q: "People should reduce plastic wastes by using reusable shopping ______.", options: { A: "bottles", B: "bags", C: "boxes", D: "cans" }, ans: "B", exp: "reusable shopping bags = túi mua sắm tái sử dụng." },
+      { id: 46, q: "We should turn off the lights when leaving a room to save ______.", options: { A: "electricity", B: "electric", C: "electrical", D: "electrician" }, ans: "A", exp: "save electricity = tiết kiệm điện (cần danh từ)." },
+      { id: 47, q: "The government encourages people to use public transport to reduce air ______.", options: { A: "pollute", B: "polluted", C: "pollution", D: "polluting" }, ans: "C", exp: "air pollution = ô nhiễm không khí (cần danh từ)." },
+      { id: 48, q: "________ more trees can help improve air quality.", options: { A: "Planting", B: "To planting", C: "To plants", D: "Planted" }, ans: "A", exp: "Danh động từ (V-ing) đứng đầu câu làm chủ ngữ." },
+      { id: 49, q: "We should ________ action to protect endangered species.", options: { A: "takes", B: "to take", C: "taking", D: "take" }, ans: "D", exp: "Sau động từ khuyết thiếu should + V nguyên mẫu." },
+      { id: 50, q: "Solar power is a clean and ______ source of energy.", options: { A: "pollute", B: "pollution", C: "renewable", D: "polluted" }, ans: "C", exp: "renewable source of energy = nguồn năng lượng tái tạo." },
+      { id: 51, q: "My sister is very interested in classical ______.", options: { A: "musician", B: "musical", C: "music", D: "musically" }, ans: "C", exp: "classical music = nhạc cổ điển." },
+      { id: 52, q: "The audience gave the singer a big ______ after her performance.", options: { A: "applause", B: "audience", C: "instrument", D: "concert" }, ans: "A", exp: "a big applause = tràng pháo tay lớn." },
+      { id: 53, q: "This talented ______ can play several musical instruments.", options: { A: "music", B: "musician", C: "musical", D: "musically" }, ans: "B", exp: "musician = nhạc sĩ / người chơi nhạc (chỉ người)." },
+      { id: 54, q: "The judges were impressed by her beautiful ______.", options: { A: "perform", B: "performer", C: "performance", D: "performing" }, ans: "C", exp: "Sau tính từ beautiful cần danh từ: performance (màn trình diễn)." },
+      { id: 55, q: "A person who writes songs is called a ______.", options: { A: "composer", B: "audience", C: "listener", D: "guitarist" }, ans: "A", exp: "composer = nhà soạn nhạc / người viết bài hát." },
+      { id: 56, q: "The music festival attracted thousands of ______.", options: { A: "spectator", B: "audience", C: "participants", D: "volunteer" }, ans: "B", exp: "audience = khán giả (trong lễ hội âm nhạc)." },
+      { id: 57, q: "We often visit an orphanage to help ______ children.", options: { A: "advantage", B: "disadvantaged", C: "advantageously", D: "advantageous" }, ans: "B", exp: "disadvantaged children = trẻ em có hoàn cảnh khó khăn." },
+      { id: 58, q: "Many students volunteer to teach English to children in ______ areas.", options: { A: "remote", B: "modern", C: "convenient", D: "crowded" }, ans: "A", exp: "remote areas = vùng xa xôi, hẻo lánh." },
+      { id: 59, q: "Volunteering gives students a chance to make a positive ______ to society.", options: { A: "contribute", B: "contribution", C: "contributor", D: "contributing" }, ans: "B", exp: "make a positive contribution to = đóng góp tích cực cho." },
+      { id: 60, q: "Our school organised a charity event to raise money for ______ people.", options: { A: "homeless", B: "careless", C: "useless", D: "harmless" }, ans: "A", exp: "homeless people = người vô gia cư." },
+      { id: 61, q: "Volunteers often donate clothes and food to people in ______.", options: { A: "need", B: "order", C: "charge", D: "fact" }, ans: "A", exp: "people in need = những người gặp khó khăn / cần giúp đỡ." },
+      { id: 62, q: "Helping people in difficult situations is a ______ activity.", options: { A: "meaningful", B: "meaning", C: "meaningless", D: "mean" }, ans: "A", exp: "meaningful activity = hoạt động ý nghĩa." },
+      { id: 63, q: "The students collected rubbish and ______ trees in the local park.", options: { A: "planted", B: "plant", C: "cleaned", D: "protected" }, ans: "A", exp: "Song song thì quá khứ đơn với 'collected' → planted trees." },
+      { id: 64, q: "My father usually ______ the cooking while my mother does the washing-up.", options: { A: "do", B: "does", C: "is doing", D: "did" }, ans: "B", exp: "Dấu hiệu 'usually' + chủ ngữ số ít (my father) → does." },
+      { id: 65, q: "Look! The children ______ the floor in the living room.", options: { A: "clean", B: "cleans", C: "are cleaning", D: "cleaned" }, ans: "C", exp: "Dấu hiệu 'Look!' → thì hiện tại tiếp diễn (are cleaning)." },
+      { id: 67, q: "My sister ______ to school by bus every day.", options: { A: "go", B: "goes", C: "is going", D: "going" }, ans: "B", exp: "Dấu hiệu 'every day' + chủ ngữ số ít → goes." },
+      { id: 68, q: "We ______ plastic bags at the moment because we want to protect the environment.", options: { A: "don't use", B: "aren't using", C: "doesn't use", D: "didn't use" }, ans: "B", exp: "Dấu hiệu 'at the moment' → hiện tại tiếp diễn (aren't using)." },
+      { id: 69, q: "My mother ______ dinner when I came home yesterday.", options: { A: "cooked", B: "cooks", C: "was cooking", D: "is cooking" }, ans: "C", exp: "Hành động đang diễn ra trong quá khứ (was cooking) thì hành động khác xen vào (came)." },
+      { id: 70, q: "While my father ______ the garden, my mother was preparing dinner.", options: { A: "watered", B: "was watering", C: "waters", D: "is watering" }, ans: "B", exp: "Hai hành động diễn ra song song trong quá khứ → cùng dùng quá khứ tiếp diễn." },
+      { id: 71, q: "I ______ my homework when my best friend called me last night.", options: { A: "did", B: "do", C: "was doing", D: "am doing" }, ans: "C", exp: "Hành động đang làm dở trong quá khứ (was doing) thì bạn gọi điện (called)." },
+      { id: 72, q: "They ______ a tree-planting campaign last Sunday.", options: { A: "organise", B: "organised", C: "are organising", D: "were organise" }, ans: "B", exp: "Dấu hiệu 'last Sunday' → quá khứ đơn (organised)." },
+      { id: 73, q: "We should ______ more attention to environmental problems.", options: { A: "make", B: "do", C: "pay", D: "take" }, ans: "C", exp: "Cụm cố định: pay attention to = chú ý đến." },
+      { id: 74, q: "Students should avoid ______ too much plastic.", options: { A: "use", B: "to use", C: "using", D: "used" }, ans: "C", exp: "Cấu trúc avoid + V-ing." },
+      { id: 75, q: "My brother enjoys ______ to music in his free time.", options: { A: "listen", B: "listening", C: "to listening", D: "listened" }, ans: "B", exp: "Cấu trúc enjoy + V-ing." },
+      { id: 76, q: "She decided ______ a volunteer at the local hospital.", options: { A: "become", B: "becoming", C: "to become", D: "became" }, ans: "C", exp: "Cấu trúc decide + to V." },
+      { id: 77, q: "We hope ______ more trees in our neighbourhood next week.", options: { A: "plant", B: "planting", C: "planted", D: "to plant" }, ans: "D", exp: "Cấu trúc hope + to V." },
+      { id: 78, q: "You should ______ the lights before leaving the classroom.", options: { A: "turn off", B: "turning off", C: "to turn off", D: "turned off" }, ans: "A", exp: "Sau should + V nguyên mẫu." },
+      { id: 79, q: "The school concert ______ by many talented students last Friday.", options: { A: "organised", B: "was organised", C: "is organising", D: "organises" }, ans: "B", exp: "Bị động quá khứ đơn (last Friday) → was organised." },
+      { id: 80, q: "English ______ in many countries around the world.", options: { A: "speaks", B: "is spoken", C: "spoke", D: "speaking" }, ans: "B", exp: "Bị động hiện tại đơn → is spoken." },
+      { id: 81, q: "Many old clothes ______ to poor children every year.", options: { A: "donate", B: "donated", C: "are donated", D: "is donating" }, ans: "C", exp: "Bị động hiện tại đơn với chủ ngữ số nhiều → are donated." },
+      { id: 82, q: "The classroom ______ every afternoon by the students.", options: { A: "cleans", B: "is cleaned", C: "cleaned", D: "cleaning" }, ans: "B", exp: "Bị động hiện tại đơn → is cleaned." },
+      { id: 83, q: "We want to join the campaign ______ we can help the local community.", options: { A: "but", B: "because", C: "although", D: "so" }, ans: "D", exp: "Theo đáp án đề cương là so (vì vậy / để)." },
+      { id: 84, q: "My sister likes pop music, ______ I prefer classical music.", options: { A: "because", B: "so", C: "but", D: "or" }, ans: "C", exp: "Hai vế mang nghĩa tương phản → but (nhưng)." },
+      { id: 85, q: "You can take part in the music club ______ the volunteer club.", options: { A: "or", B: "but", C: "because", D: "although" }, ans: "A", exp: "Lựa chọn giữa hai câu lạc bộ → or (hoặc)." },
+      { id: 86, q: "We should recycle paper and plastic ______ we can reduce waste.", options: { A: "but", B: "so", C: "although", D: "or" }, ans: "B", exp: "Chúng ta nên tái chế giấy và nhựa để/vì vậy (so) có thể giảm rác thải." },
+      { id: 87, q: "It takes 3 hours _______ these young trees.", options: { A: "plant", B: "planted", C: "to plant", D: "planting" }, ans: "C", exp: "Cấu trúc It takes + (O) + thời gian + to V." },
+      { id: 88, q: "Students ______ wear uniforms at school according to school regulations.", options: { A: "must", B: "might", C: "would", D: "could" }, ans: "A", exp: "Theo nội quy trường học (regulations) → bắt buộc (must)." },
+      { id: 89, q: "We ______ help elderly people when they need our support.", options: { A: "should", B: "shouldn't", C: "mustn't", D: "don't have" }, ans: "A", exp: "Lời khuyên / nên làm → should." },
+      { id: 90, q: "Up to now, we _______ three English tests this semester.", options: { A: "take", B: "took", C: "have taken", D: "are taking" }, ans: "C", exp: "Dấu hiệu 'Up to now' (cho đến nay) → hiện tại hoàn thành (have taken)." }
+    ];
+
+    // ==========================================
+    // DATA: SECTION III - READING (8 câu)
+    // ==========================================
+    var noticeQuestions = [
+      { id: 32, q: "Chọn từ thích hợp điền vào chỗ trống (32):", options: { A: "teachers", B: "students", C: "doctors", D: "workers" }, ans: "A", exp: "'one of the best teachers' – Mr. Sanjay Sinha là giáo viên dạy Toán nghỉ hưu." },
+      { id: 33, q: "Chọn từ thích hợp điền vào chỗ trống (33):", options: { A: "arranged", B: "arrange", C: "arranging", D: "to arrange" }, ans: "D", exp: "Cấu trúc decide + to V → to arrange." },
+      { id: 34, q: "Chọn giới từ thích hợp điền vào chỗ trống (34):", options: { A: "on", B: "in", C: "at", D: "of" }, ans: "B", exp: "Cụm động từ: participate in = tham gia vào." }
+    ];
+
+    var compQuestions = [
+      { id: 35, q: "What is the main idea of the passage?", options: { A: "The benefits of volunteering for personal growth and career development.", B: "Common reasons for not volunteering and potential solutions to encourage it.", C: "The importance of matching volunteer skills and experience to available roles.", D: "The motivation behind volunteering and how it varies by age." }, ans: "B", exp: "Hai đoạn văn nêu 2 lý do phổ biến không làm tình nguyện và các giải pháp tương ứng." },
+      { id: 36, q: "The word “they” in paragraph 1 refers to _________.", options: { A: "employers", B: "schools", C: "kids", D: "working parents" }, ans: "D", exp: "'working parents are volunteering... a location they are already familiar with' → they = working parents." },
+      { id: 37, q: "The word “proximate” in paragraph 1 is opposite in meaning to _________.", options: { A: "faraway", B: "clear", C: "fun", D: "meaningful" }, ans: "A", exp: "proximate = gần kề → trái nghĩa là faraway (xa xôi)." },
+      { id: 38, q: "Why are younger volunteers often more motivated than older volunteers?", options: { A: "Because they seek meaningful experiences.", B: "Because they are more focused on future preparation and career development.", C: "Because they prefer to volunteer at familiar places like kids’ schools.", D: "Because they lack information about available volunteering opportunities." }, ans: "B", exp: "Đoạn 2: younger volunteers được thúc đẩy bởi future preparation (kỹ năng, kiến thức, nghề nghiệp)." },
+      { id: 39, q: "Which of the following is NOT TRUE?", options: { A: "Lack of free time is a common reason why one-third of Americans do not volunteer.", B: "Organisations should consider the skills and experience of volunteers when assigning roles.", C: "Volunteer work should be done more flexibly at home or during evening or weekend hours.", D: "Older volunteers are more likely to use social values as a reason for volunteering." }, ans: "A", exp: "Bài đọc ghi 'about half of Americans' (khoảng một nửa), không phải 'one-third' (một phần ba)." }
+    ];
+
+    // ==========================================
+    // DATA: SECTION IV - WRITING (12 câu)
+    // ==========================================
+    var writingQuestions = [
+      { id: 1, prompt: "They were cleaning the streets. It started to rain.", prefix: "While / When", answers: ["while they were cleaning the streets, it started to rain.", "when it started to rain, they were cleaning the streets."], display: "While they were cleaning the streets, it started to rain.\nWhen it started to rain, they were cleaning the streets.", exp: "Hành động đang diễn ra dùng quá khứ tiếp diễn (While + S + was/were + V-ing), hành động xen vào dùng quá khứ đơn (When + S + V2/ed)." },
+      { id: 2, prompt: "We started to work in this factory in 2023.", prefix: "We have", answers: ["we have worked in this factory since 2023."], display: "We have worked in this factory since 2023.", exp: "Chuyển từ started/began ... in + năm sang hiện tại hoàn thành với since + năm." },
+      { id: 3, prompt: "He began to work in this factory for 10 years.", prefix: "He has", answers: ["he has worked in this factory for 10 years."], display: "He has worked in this factory for 10 years.", exp: "Chuyển sang thì hiện tại hoàn thành: S + have/has + V3/ed + for + khoảng thời gian." },
+      { id: 4, prompt: "He spends twenty minutes doing morning exercises every morning.", prefix: "It takes", answers: ["it takes him twenty minutes to do morning exercises every morning."], display: "It takes him twenty minutes to do morning exercises every morning.", exp: "S + spend(s) + thời gian + V-ing ↔ It takes + O + thời gian + to V." },
+      { id: 5, prompt: "Speaking English is very interesting.", prefix: "It is", answers: ["it is very interesting to speak english."], display: "It is very interesting to speak English.", exp: "V-ing + is + adj ↔ It + is + adj + to V." },
+      { id: 6, prompt: "The students cleaned the school library last week.", prefix: "The school", answers: ["the school library was cleaned by the students last week."], display: "The school library was cleaned by the students last week.", exp: "Bị động thì quá khứ đơn: S + was/were + V3/ed (+ by O)." },
+      { id: 7, prompt: "The students planted many trees in the park yesterday.", prefix: "Many trees", answers: ["many trees were planted in the park by the students yesterday."], display: "Many trees were planted in the park by the students yesterday.", exp: "Bị động thì quá khứ đơn với chủ ngữ số nhiều (Many trees) → were planted." },
+      { id: 8, prompt: "Tom was sick so he stayed at home.", prefix: "Because", answers: ["because tom was sick, he stayed at home."], display: "Because Tom was sick, he stayed at home.", exp: "Đưa mệnh đề nguyên nhân lên đầu với Because và bỏ từ nối so." },
+      { id: 9, prompt: "Mary wanted to pass the exam, so she studied hard.", prefix: "Because", answers: ["because mary wanted to pass the exam, she studied hard."], display: "Because Mary wanted to pass the exam, she studied hard.", exp: "Đưa mệnh đề nguyên nhân lên đầu với Because và bỏ so." },
+      { id: 12, prompt: "Lan is poor, but she is very happy.", prefix: "Though", answers: ["though lan is poor, she is very happy."], display: "Though Lan is poor, she is very happy.", exp: "Chuyển từ 'but' sang 'Though' đứng đầu mệnh đề nhượng bộ." },
+      { id: 13, prompt: "They last played football with us in 2023.", prefix: "They haven't", answers: ["they haven't played football with us since 2023.", "they have not played football with us since 2023."], display: "They haven't played football with us since 2023.", exp: "S + last + V2/ed + in/mốc thời gian ↔ S + haven't/hasn't + V3/ed + since + mốc thời gian." },
+      { id: 14, prompt: "Nam last wrote to his pen pal six months ago.", prefix: "Nam hasn't", answers: ["nam hasn't written to his pen pal for six months.", "nam has not written to his pen pal for six months."], display: "Nam hasn't written to his pen pal for six months.", exp: "S + last + V2/ed + khoảng thời gian + ago ↔ S + haven't/hasn't + V3/ed + for + khoảng thời gian." }
+    ];
+
+    // ==========================================
+    // STATE & HELPERS
+    // ==========================================
+    var userAnswers = {};
+    var currentTab = "grammar";
+    var currentFilter = "all";
+
+    var allQuizKeys = [];
+    grammarQuestions.forEach(function (q) { allQuizKeys.push("g-" + q.id); });
+    noticeQuestions.forEach(function (q) { allQuizKeys.push("n-" + q.id); });
+    compQuestions.forEach(function (q) { allQuizKeys.push("c-" + q.id); });
+
+    function getQuestionByKey(key) {
+      var parts = key.split("-");
+      var prefix = parts[0];
+      var id = Number(parts[1]);
+      var list = prefix === "g" ? grammarQuestions : (prefix === "n" ? noticeQuestions : compQuestions);
+      for (var i = 0; i < list.length; i++) {
+        if (list[i].id === id) return list[i];
+      }
+      return null;
+    }
+
+    function escapeHtml(text) {
+      return String(text)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function createQuizCard(item, prefix) {
+      var key = prefix + "-" + item.id;
+      var chosen = userAnswers[key];
+      var isAnswered = Boolean(chosen);
+      var isCorrect = isAnswered && chosen === item.ans;
+
+      if (currentFilter === "unanswered" && isAnswered) return null;
+      if (currentFilter === "wrong" && (!isAnswered || isCorrect)) return null;
+
+      var card = document.createElement("div");
+      card.className = "q-card" + (isAnswered ? (isCorrect ? " is-correct" : " is-wrong") : "");
+
+      var head = document.createElement("div");
+      head.className = "q-head";
+
+      var qText = document.createElement("p");
+      qText.className = "q-text";
+      qText.innerHTML = '<span class="q-num">' + item.id + "</span>" + escapeHtml(item.q);
+      head.appendChild(qText);
+
+      if (isAnswered) {
+        var badge = document.createElement("span");
+        badge.className = "q-badge " + (isCorrect ? "correct" : "wrong");
+        badge.textContent = isCorrect ? "✓ Đúng" : "✗ Sai";
+        head.appendChild(badge);
+      }
+      card.appendChild(head);
+
+      var optGrid = document.createElement("div");
+      optGrid.className = "options-grid";
+
+      ["A", "B", "C", "D"].forEach(function (letter) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "opt-btn";
+
+        if (isAnswered) {
+          btn.disabled = true;
+          if (letter === item.ans) {
+            btn.className += " correct-choice";
+          } else if (letter === chosen) {
+            btn.className += " wrong-choice";
+          } else {
+            btn.className += " muted-choice";
+          }
+        }
+
+        var letterSpan = document.createElement("span");
+        letterSpan.className = "opt-letter";
+        letterSpan.textContent = letter;
+
+        var labelSpan = document.createElement("span");
+        labelSpan.textContent = item.options[letter];
+
+        btn.appendChild(letterSpan);
+        btn.appendChild(labelSpan);
+
+        if (!isAnswered) {
+          btn.addEventListener("click", function () {
+            userAnswers[key] = letter;
+            renderAllQuizzes();
+          });
+        }
+        optGrid.appendChild(btn);
+      });
+
+      card.appendChild(optGrid);
+
+      if (isAnswered) {
+        var expBox = document.createElement("div");
+        expBox.className = "exp-box " + (isCorrect ? "correct" : "wrong");
+        expBox.innerHTML =
+          "<strong>" +
+          (isCorrect ? "Chính xác!" : "Chưa đúng. Đáp án đúng là " + item.ans + ".") +
+          "</strong> " +
+          escapeHtml(item.exp);
+        card.appendChild(expBox);
+      }
+
+      return card;
+    }
+
+    function renderQuizList(containerId, list, prefix) {
+      var container = document.getElementById(containerId);
+      container.innerHTML = "";
+      var count = 0;
+      list.forEach(function (item) {
+        var card = createQuizCard(item, prefix);
+        if (card) {
+          container.appendChild(card);
+          count++;
+        }
+      });
+      if (count === 0) {
+        var empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent =
+          currentFilter === "wrong"
+            ? "Tuyệt vời! Bạn không có câu nào làm sai trong mục này."
+            : "Bạn đã hoàn thành hết các câu hỏi trong mục này.";
+        container.appendChild(empty);
+      }
+    }
+
+    function updateStats() {
+      var total = allQuizKeys.length;
+      var done = 0;
+      var correct = 0;
+      var wrong = 0;
+
+      allQuizKeys.forEach(function (key) {
+        var chosen = userAnswers[key];
+        if (chosen) {
+          done++;
+          var qObj = getQuestionByKey(key);
+          if (qObj && chosen === qObj.ans) correct++;
+          else wrong++;
+        }
+      });
+
+      var percent = done === 0 ? 0 : Math.round((correct / done) * 100);
+      var width = Math.round((done / total) * 100);
+
+      document.getElementById("statDone").textContent = done + " / " + total;
+      document.getElementById("statCorrect").textContent = String(correct);
+      document.getElementById("statWrong").textContent = String(wrong);
+      document.getElementById("statPercent").textContent = percent + "%";
+      document.getElementById("progressBar").style.width = width + "%";
+    }
+
+    function renderAllQuizzes() {
+      renderQuizList("grammarContainer", grammarQuestions, "g");
+      renderQuizList("readingNoticeContainer", noticeQuestions, "n");
+      renderQuizList("readingCompContainer", compQuestions, "c");
+      updateStats();
+    }
+
+    function normalizeText(str) {
+      return String(str)
+        .trim()
+        .toLowerCase()
+        .replace(/\s+/g, " ")
+        .replace(/’/g, "'")
+        .replace(/\.+$/, "");
+    }
+
+    function renderWriting() {
+      var container = document.getElementById("writingContainer");
+      container.innerHTML = "";
+
+      writingQuestions.forEach(function (item) {
+        var card = document.createElement("div");
+        card.className = "writing-card";
+
+        var prompt = document.createElement("p");
+        prompt.className = "w-prompt";
+        prompt.innerHTML = '<span class="q-num">' + item.id + "</span>" + escapeHtml(item.prompt);
+
+        var hint = document.createElement("p");
+        hint.className = "w-hint";
+        hint.textContent = "→ Gợi ý bắt đầu: " + item.prefix + " ...";
+
+        var input = document.createElement("input");
+        input.type = "text";
+        input.placeholder = 'Nhập câu hoàn chỉnh bắt đầu bằng "' + item.prefix + '"...';
+
+        var btnRow = document.createElement("div");
+        btnRow.className = "btn-row";
+
+        var checkBtn = document.createElement("button");
+        checkBtn.type = "button";
+        checkBtn.className = "btn-primary";
+        checkBtn.textContent = "Kiểm tra";
+
+        var showBtn = document.createElement("button");
+        showBtn.type = "button";
+        showBtn.className = "btn-secondary";
+        showBtn.textContent = "Xem đáp án & giải thích";
+
+        var resultBox = document.createElement("div");
+        resultBox.className = "exp-box hidden";
+
+        checkBtn.addEventListener("click", function () {
+          var val = normalizeText(input.value);
+          resultBox.classList.remove("hidden");
+          if (!val) {
+            resultBox.className = "exp-box warn";
+            resultBox.textContent = "Bạn hãy nhập câu trả lời trước khi bấm Kiểm tra nhé.";
+            return;
+          }
+          var matched = item.answers.some(function (ans) {
+            return normalizeText(ans) === val;
+          });
+          if (matched) {
+            resultBox.className = "exp-box correct";
+            resultBox.innerHTML = "<strong>✓ Chính xác!</strong><br>" + escapeHtml(item.exp);
+          } else {
+            resultBox.className = "exp-box wrong";
+            resultBox.innerHTML =
+              "<strong>✗ Chưa đúng.</strong> Đáp án gợi ý:<br><strong>" +
+              escapeHtml(item.display).replace(/\n/g, "<br>") +
+              "</strong><br>" +
+              escapeHtml(item.exp);
+          }
+        });
+
+        showBtn.addEventListener("click", function () {
+          resultBox.classList.remove("hidden");
+          resultBox.className = "exp-box info";
+          resultBox.innerHTML =
+            "<strong>Đáp án chuẩn:</strong><br><strong>" +
+            escapeHtml(item.display).replace(/\n/g, "<br>") +
+            "</strong><br>" +
+            escapeHtml(item.exp);
+        });
+
+        btnRow.appendChild(checkBtn);
+        btnRow.appendChild(showBtn);
+
+        card.appendChild(prompt);
+        card.appendChild(hint);
+        card.appendChild(input);
+        card.appendChild(btnRow);
+        card.appendChild(resultBox);
+
+        container.appendChild(card);
+      });
+    }
+
+    // Tabs
+    var tabBtns = document.querySelectorAll(".tab-btn");
+    tabBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        currentTab = btn.getAttribute("data-tab");
+        tabBtns.forEach(function (b) {
+          b.className = b.getAttribute("data-tab") === currentTab ? "tab-btn active" : "tab-btn";
+        });
+        ["grammar", "reading", "writing"].forEach(function (t) {
+          var el = document.getElementById("tab-" + t);
+          if (t === currentTab) el.classList.remove("hidden");
+          else el.classList.add("hidden");
+        });
+        var filterBar = document.getElementById("filterBar");
+        if (currentTab === "writing") filterBar.classList.add("hidden");
+        else filterBar.classList.remove("hidden");
+      });
+    });
+
+    // Filters
+    var filterBtns = document.querySelectorAll(".filter-btn");
+    filterBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        currentFilter = btn.getAttribute("data-filter");
+        filterBtns.forEach(function (b) {
+          b.className = b.getAttribute("data-filter") === currentFilter ? "filter-btn active" : "filter-btn";
+        });
+        renderAllQuizzes();
+      });
+    });
+
+    // Reset Modal
+    var resetModal = document.getElementById("resetModal");
+    document.getElementById("resetAllBtn").addEventListener("click", function () {
+      resetModal.classList.remove("hidden");
+    });
+    document.getElementById("cancelResetBtn").addEventListener("click", function () {
+      resetModal.classList.add("hidden");
+    });
+    document.getElementById("confirmResetBtn").addEventListener("click", function () {
+      userAnswers = {};
+      currentFilter = "all";
+      filterBtns.forEach(function (b) {
+        b.className = b.getAttribute("data-filter") === "all" ? "filter-btn active" : "filter-btn";
+      });
+      renderAllQuizzes();
+      renderWriting();
+      document.getElementById("letterInput").value = "";
+      document.getElementById("sampleLetterBox").classList.add("hidden");
+      resetModal.classList.add("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // Sample Letter Toggle
+    document.getElementById("toggleSampleLetterBtn").addEventListener("click", function () {
+      document.getElementById("sampleLetterBox").classList.toggle("hidden");
+    });
+    document.getElementById("clearLetterBtn").addEventListener("click", function () {
+      document.getElementById("letterInput").value = "";
+    });
+
+    // Init
+    renderAllQuizzes();
+    renderWriting();
+  </script>
+</body>
+</html>
